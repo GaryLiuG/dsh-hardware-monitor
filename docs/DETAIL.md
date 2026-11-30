@@ -1,0 +1,1 @@
+![A floating Hardware monitor panel at the bottom-right of the DSH window, showing CPU, memory, GPU, disk and network metrics with a gear button for metric toggles and a chevron to collapse](preview.svg)

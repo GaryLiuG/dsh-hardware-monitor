@@ -1,0 +1,3 @@
+- insert:
+    - id: hardware-monitor
+      name: '@garyliug/dsh-hardware-monitor'

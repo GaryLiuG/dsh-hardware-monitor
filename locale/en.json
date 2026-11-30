@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Hardware monitor",
+    "description": "Adds a Hardware monitor panel to the bottom-right of the DSH window, showing live host CPU, memory, GPU, disk and network metrics. Use the gear icon to choose which metrics appear and the chevron to collapse it into a small HW chip. Reads /proc and /sys on the host; GPU details come from nvidia-smi or DRM sysfs.",
+    "detail": "docs/DETAIL.md"
+  }
+}

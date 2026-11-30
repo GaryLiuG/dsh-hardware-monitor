@@ -1,0 +1,64 @@
+{
+  "name": "@garyliug/dsh-hardware-monitor",
+  "version": "1.0.0",
+  "description": "Live host hardware metrics in the DeepSeek Harness header: CPU, memory, GPU, disk and network, with a compact always-on bar and an expandable detail panel.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "hardware",
+    "monitor",
+    "system-monitor",
+    "cpu",
+    "memory",
+    "gpu",
+    "network"
+  ],
+  "license": "MIT",
+  "author": "GaryLiuG",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GaryLiuG/dsh-hardware-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GaryLiuG/dsh-hardware-monitor/issues"
+  },
+  "homepage": "https://github.com/GaryLiuG/dsh-hardware-monitor#readme",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "icon": "./icon.svg"
+}

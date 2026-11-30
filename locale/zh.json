@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "硬件性能监视器",
+    "description": "在 DSH 窗口右下角添加硬件监视器面板，实时显示主机的 CPU、内存、显卡、磁盘和网络指标。点击齿轮图标勾选要显示的指标，点击箭头折叠成小型“硬件”标签。数据来自主机的 /proc 与 /sys，显卡信息来自 nvidia-smi 或 DRM sysfs。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

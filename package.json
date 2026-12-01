@@ -1,6 +1,6 @@
 {
   "name": "@garyliug/dsh-hardware-monitor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live host hardware metrics in the DeepSeek Harness header: CPU, memory, GPU, disk and network, with a compact always-on bar and an expandable detail panel.",
   "keywords": [
     "dsh-plugin",

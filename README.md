@@ -78,6 +78,20 @@ Under a profile with authentication enabled, `/api/*` routes require a session â
 
 All readings come from local kernel interfaces. The plugin makes no network requests, sends no telemetry, and writes no files. UI preferences live only in your browser's local storage.
 
+## Changelog
+
+### 1.0.1
+
+- Fix CPU usage staying at a constant value: `/proc/stat` was read from its last
+  newline, which is an empty line, so the aggregate `cpu` row was never parsed and
+  the incremental calculation never ran. Usage now tracks real load.
+- Skip a CPU sample taken less than 500 ms after the previous one, so two browser
+  tabs polling the route cannot difference near-zero jiffies into a noisy figure.
+
+### 1.0.0
+
+- Initial release.
+
 ## License
 
 MIT

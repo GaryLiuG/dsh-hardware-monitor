@@ -112,30 +112,46 @@ function cpuTemperature() {
   return null
 }
 
+/**
+ * The aggregate `cpu` line is the FIRST line of /proc/stat; the trailing lines
+ * are per-CPU and irq counters, and the file ends in a newline, so reading from
+ * the last newline yields an empty string.
+ * @param {string | null} text raw /proc/stat contents
+ * @returns {{ idle: number, total: number } | null} cumulative idle and total jiffies
+ */
 function parseProcStat(text) {
   if (!text) return null
-  const nl = text.lastIndexOf('\n')
-  const line = nl === -1 ? text : text.slice(nl + 1)
-  if (!line.startsWith('cpu ')) return null
+  const line = text.split('\n').find(entry => entry.startsWith('cpu '))
+  if (line === undefined) return null
   const parts = line.trim().split(/\s+/).slice(1).map(Number)
-  if (parts.length < 8 || parts.some(n => !Number.isFinite(n))) return null
+  // user nice system idle iowait irq softirq steal guest guest_nice
+  if (parts.length < 8 || parts.slice(0, 8).some(n => !Number.isFinite(n))) return null
   const idle = parts[3] + (parts[4] || 0)
-  const total = parts.reduce((a, b) => a + b, 0)
+  const total = parts.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0)
   return { idle, total }
 }
 
 let lastCpu = null
 let cpuUsage = null
+let cpuSampledAt = 0
+
+// Two browser tabs poll the same route; sampling again within this window
+// would difference near-zero jiffies and report a noisy figure.
+const MIN_SAMPLE_INTERVAL_MS = 500
 
 function sampleCpu() {
-  const current = parseProcStat(readText('/proc/stat'))
-  if (current) {
-    if (lastCpu) {
-      const dt = current.total - lastCpu.total
-      const di = current.idle - lastCpu.idle
-      if (dt > 0) cpuUsage = Math.max(0, Math.min(100, (1 - di / dt) * 100))
+  const now = Date.now()
+  if (now - cpuSampledAt >= MIN_SAMPLE_INTERVAL_MS) {
+    const current = parseProcStat(readText('/proc/stat'))
+    if (current) {
+      if (lastCpu) {
+        const dt = current.total - lastCpu.total
+        const di = current.idle - lastCpu.idle
+        if (dt > 0) cpuUsage = Math.max(0, Math.min(100, (1 - di / dt) * 100))
+      }
+      lastCpu = current
+      cpuSampledAt = now
     }
-    lastCpu = current
   }
   if (cpuUsage === null) {
     const cpus = os.cpus()
